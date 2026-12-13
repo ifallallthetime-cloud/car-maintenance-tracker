@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #e8eef2;
   --foreground: #152028;
+}
+
+.dark {
+  --background: #0f1720;
+  --foreground: #e8eef2;
 }
 
 @theme inline {
@@ -19,6 +26,13 @@ body {
     linear-gradient(165deg, #edf3f7 0%, #d9e4ec 55%, #cfdce6 100%);
   color: var(--foreground);
   font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.dark body {
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(13, 148, 136, 0.18), transparent 42%),
+    radial-gradient(ellipse at 90% 10%, rgba(56, 189, 248, 0.08), transparent 35%),
+    linear-gradient(165deg, #0f1720 0%, #152033 55%, #101826 100%);
 }
 
 .font-display {
